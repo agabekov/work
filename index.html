@@ -16,7 +16,7 @@
         } catch (e) {}
     })();
     </script>
-    <title>Работа Данияра Агабекова</title>
+    <title data-en="Daniyar Agabekov — Editor &amp; Copywriter">Работа Данияра Агабекова</title>
     <meta name="description" content="Ищете копирайтера? Это я.">
     <link rel="canonical" href="https://work.daniyar.link/">
     <meta name="theme-color" content="#F0EDF5">
@@ -67,13 +67,15 @@
         "worksFor": { "@type": "Organization", "name": "Kaspi.kz" }
     }
     </script>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#main">К содержанию</a>
+    <a class="skip-link" href="#main" data-en="Skip to content">К содержанию</a>
     <header class="site-header page-width">
-        <div class="masthead-author"><h1 id="name"><a href="#main">Данияр Агабеков</a></h1><p>Работа и немного обо мне</p></div>
+        <div class="masthead-author"><h1 id="name"><a href="#main" data-en="Daniyar Agabekov">Данияр Агабеков</a></h1><p data-en="My work and a bit about me">Работа и немного обо мне</p></div>
         <div class="header-actions">
             <a class="header-contact" href="mailto:agabekovd@gmail.com">agabekovd@gmail.com</a>
+            <button class="language-switch" type="button" aria-label="Переключить на английский (EN)" hidden>EN</button>
             <button class="theme-toggle" type="button" aria-label="Переключить на тёмную тему" aria-pressed="false">
                 <svg class="theme-icon-night" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg>
                 <svg class="theme-icon-day" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
@@ -83,214 +85,220 @@
 
     <main id="main" class="page-width">
         <section class="hero" aria-labelledby="opening-title">
-            <aside class="author-margin" aria-label="Об авторе">
+            <aside class="author-margin" aria-label="Об авторе" data-en-aria-label="About the author">
                 <figure class="author-photo">
-                    <img src="daniyar.jpg" alt="Данияр Агабеков" width="800" height="800" decoding="async" fetchpriority="high">
-                    <figcaption>Да, это я.</figcaption>
+                    <picture>
+                        <source type="image/webp"
+                            srcset="public/images/portrait-180.webp 180w, public/images/portrait-280.webp 280w, public/images/portrait-420.webp 420w"
+                            sizes="(max-width: 480px) 76px, (max-width: 760px) 90px, (max-width: 1050px) 124px, 138px">
+                        <img src="daniyar-avatar.jpg" alt="Данияр Агабеков" data-en-alt="Daniyar Agabekov" width="200" height="200" decoding="async" fetchpriority="high">
+                    </picture>
+                    <figcaption data-en="That’s me.">Да, это я.</figcaption>
                 </figure>
-                <p class="author-role">Редактор, копирайтер. <br>Теперь ещё и руководитель.</p>
-                <nav class="margin-navigation" aria-label="Содержание">
-                    <a href="#about">Что для меня важно</a>
-                    <a href="#work-experience">Где я работал</a>
-                    <a href="#services">С чем помогу</a>
+                <p class="author-role"><span data-en="Editor and copywriter.">Редактор, копирайтер.</span> <br><span data-en="I lead a team now, too.">Теперь ещё и руководитель.</span></p>
+                <nav class="margin-navigation" aria-label="Содержание" data-en-aria-label="On this page">
+                    <a href="#about" data-en="What matters to me">Что для меня важно</a>
+                    <a href="#work-experience" data-en="Where I’ve worked">Где я работал</a>
+                    <a href="#services" data-en="How I can help">С чем помогу</a>
                 </nav>
             </aside>
             <div class="hero-copy">
                 <h2 class="opening-line" id="opening-title">
-                    <span>Я пишу</span>
-                    <span class="draft-line"><del aria-hidden="true">тексты.<svg class="proof-stroke" viewBox="0 0 500 90" preserveAspectRatio="none" aria-hidden="true"><path d="M8 68 Q230 8 486 24 M24 82 Q228 30 468 39"/></svg></del><ins>для людей.</ins></span>
+                    <span data-en="I write">Я пишу</span>
+                    <span class="draft-line"><del aria-hidden="true"><span data-en="copy.">тексты.</span><svg class="proof-stroke" viewBox="0 0 500 90" preserveAspectRatio="none" aria-hidden="true"><path d="M8 68 Q230 8 486 24 M24 82 Q228 30 468 39"/></svg></del><ins data-en="for people.">для людей.</ins></span>
                 </h2>
                 <div class="opening-message">
-                    <p>Чтобы сложное становилось понятным. <br>А за словами чувствовался человек.</p>
-                    <p class="conversation-line">Хороший текст начинается с разговора. <br><a href="https://t.me/agabekov" target="_blank" rel="noopener">Можно начать наш.</a></p>
+                    <p><span data-en="I make complicated things clear.">Чтобы сложное становилось понятным.</span> <br><span data-en="And I want you to feel there’s a person behind the words.">А за словами чувствовался человек.</span></p>
+                    <p class="conversation-line"><span data-en="Good writing starts with a conversation.">Хороший текст начинается с разговора.</span> <br><a href="https://t.me/agabekov" target="_blank" rel="noopener" data-en="Let’s talk on Telegram.">Можно начать наш.</a></p>
                 </div>
             </div>
         </section>
 
         <section id="about" class="section-layout about-section" aria-labelledby="about-title">
-            <div class="section-side"><h2 class="section-label" id="about-title">Что для меня важно</h2><p class="margin-note">По ту сторону текста <br>всегда кто-то есть.</p></div>
+            <div class="section-side"><h2 class="section-label" id="about-title" data-en="What matters to me">Что для меня важно</h2><p class="margin-note"><span data-en="There’s always someone">По ту сторону текста</span> <br><span data-en="on the other side.">всегда кто-то есть.</span></p></div>
             <div class="section-body">
-                <p class="about-lead">Не просто сказать. <br>Быть услышанным.</p>
-                <p class="about-intro">Я пишу тексты. Пишу уже 11 лет. И делаю это довольно хорошо. Но главное для меня — человек по ту сторону экрана.</p>
+                <p class="about-lead" data-en="The point is to be heard.">Не просто сказать. <br>Быть услышанным.</p>
+                <p class="about-intro" data-en="I’ve been writing for 11 years, and I’m pretty good at it. I still start by thinking about the person on the other side of the screen.">Я пишу тексты. Пишу уже 11 лет. И делаю это довольно хорошо. Но главное для меня — человек по ту сторону экрана.</p>
                 <div class="principles">
-                    <article><h3>С заботой</h3><p>Чтобы люди чувствовали уважение к себе, не терялись в вашем продукте и знали: им хотят помочь.</p></article>
-                    <article><h3>С доверием</h3><p>Подбираю слова для непростых новостей. Помогаю объяснять изменения и сохранять отношения, которые вы строили годами.</p></article>
-                    <article><h3>Со смыслом</h3><p>Превращаю сложные идеи в ясные сообщения. За каждым предложением — цель. Чтобы читатель понимал не только «что», но и «почему».</p></article>
+                    <article><h3 data-en="Care">С заботой</h3><p data-en="I write so people can find their way around your product and feel they’re in good hands.">Чтобы люди чувствовали уважение к себе, не терялись в вашем продукте и знали: им хотят помочь.</p></article>
+                    <article><h3 data-en="Trust">С доверием</h3><p data-en="I help you share difficult news and explain what’s changing, with care for the relationships you’ve spent years building.">Подбираю слова для непростых новостей. Помогаю объяснять изменения и сохранять отношения, которые вы строили годами.</p></article>
+                    <article><h3 data-en="Purpose">Со смыслом</h3><p data-en="I turn complicated ideas into clear messages. Every sentence has a job. I want readers to understand what’s happening and why it matters.">Превращаю сложные идеи в ясные сообщения. За каждым предложением — цель. Чтобы читатель понимал не только «что», но и «почему».</p></article>
                 </div>
             </div>
         </section>
 
         <section id="work-experience" class="section-layout" aria-labelledby="experience-title">
-            <div class="section-side"><h2 class="section-label" id="experience-title">Где я работал</h2><p class="margin-note career-note">Началось с текстов. <br>Продолжилось людьми.</p></div>
+            <div class="section-side"><h2 class="section-label" id="experience-title" data-en="Where I’ve worked">Где я работал</h2><p class="margin-note career-note"><span data-en="Writing came first.">Началось с текстов.</span> <br><span data-en="Then I started leading teams.">Продолжилось людьми.</span></p></div>
             <div class="section-body">
-                <h3 class="work-section-title">Сейчас в Kaspi.kz</h3>
+                <h3 class="work-section-title" data-en="Now at Kaspi.kz">Сейчас в Kaspi.kz</h3>
                 <div class="work-entry current-job">
                     <div class="work-role">
                         <div class="work-header">
-                            <div class="work-period">Июнь 2026&nbsp;— Сейчас</div>
+                            <div class="work-period" data-en="June 2026&nbsp;— present">Июнь 2026&nbsp;— Сейчас</div>
                         </div>
                         <h4 class="position">Global Director of Guide Services</h4>
                     </div>
                     <div class="work-role">
                         <div class="work-header">
-                            <div class="work-period">Март 2026&nbsp;— Май 2026</div>
+                            <div class="work-period" data-en="March 2026&nbsp;— May 2026">Март 2026&nbsp;— Май 2026</div>
                         </div>
-                        <h4 class="position">Управляющий сервисом Kaspi Гид</h4>
+                        <h4 class="position" data-en="Head of Kaspi Guide">Управляющий сервисом Kaspi Гид</h4>
                     </div>
                 </div>
 
 
-                <details class="career-details"><summary><h3>Ранее в штате</h3></summary><div class="details-content"><div class="work-entry">
+                <details class="career-details"><summary><h3 data-en="Previous in-house roles">Ранее в штате</h3></summary><div class="details-content"><div class="work-entry">
                     <div class="work-header">
-                        <div class="work-period">Декабрь 2021&nbsp;— Февраль 2023</div>
+                        <div class="work-period" data-en="December 2021&nbsp;— February 2023">Декабрь 2021&nbsp;— Февраль 2023</div>
                         <div class="company-name">Airba Marketplace</div>
                     </div>
-                    <h4 class="position">Продуктовый редактор</h4>
+                    <h4 class="position" data-en="Product Editor">Продуктовый редактор</h4>
                 </div>
 
                 <div class="work-entry">
                     <div class="work-header">
-                        <div class="work-period">Июнь 2019&nbsp;— Февраль 2021</div>
+                        <div class="work-period" data-en="June 2019&nbsp;— February 2021">Июнь 2019&nbsp;— Февраль 2021</div>
                         <div class="company-name">ForteBank</div>
                     </div>
-                    <h4 class="position">Редактор коммуникаций и менеджер спецпроектов</h4>
+                    <h4 class="position" data-en="Communications Editor and Special Projects Manager">Редактор коммуникаций и менеджер спецпроектов</h4>
                 </div>
 
                 <div class="work-entry">
                     <div class="work-header">
-                        <div class="work-period">Июль&nbsp;2017&nbsp;— Май&nbsp;2019</div>
+                        <div class="work-period" data-en="July&nbsp;2017&nbsp;— May&nbsp;2019">Июль&nbsp;2017&nbsp;— Май&nbsp;2019</div>
                         <div class="company-name">Freedom Travel (Aviata)</div>
                     </div>
-                    <h4 class="position">Продуктовый редактор</h4>
+                    <h4 class="position" data-en="Product Editor">Продуктовый редактор</h4>
                 </div>
 
                 <div class="work-entry">
                     <div class="work-role">
                         <div class="work-header">
-                            <div class="work-period">Октябрь 2016&nbsp;— Июль 2017</div>
-                            <div class="company-name">Рекламное агентство «Комбинат»</div>
+                            <div class="work-period" data-en="October 2016&nbsp;— July 2017">Октябрь 2016&nbsp;— Июль 2017</div>
+                            <div class="company-name" lang="ru">Рекламное агентство «Комбинат»</div>
                         </div>
-                        <h4 class="position">Старший копирайтер</h4>
+                        <h4 class="position" data-en="Senior Copywriter">Старший копирайтер</h4>
                     </div>
                     <div class="work-role">
                         <div class="work-header">
-                            <div class="work-period">Апрель 2016&nbsp;— Сентябрь 2016</div>
+                            <div class="work-period" data-en="April 2016&nbsp;— September 2016">Апрель 2016&nbsp;— Сентябрь 2016</div>
                         </div>
-                        <h4 class="position">Лидер команды SMM</h4>
+                        <h4 class="position" data-en="Social Media Team Lead">Лидер команды SMM</h4>
                     </div>
                     <div class="work-role">
                         <div class="work-header">
-                            <div class="work-period">Июль 2014&nbsp;— Март 2016</div>
+                            <div class="work-period" data-en="July 2014&nbsp;— March 2016">Июль 2014&nbsp;— Март 2016</div>
                         </div>
-                        <h4 class="position">SMM-менеджер</h4>
+                        <h4 class="position" data-en="Social Media Manager">SMM-менеджер</h4>
                     </div>
                 </div></div></details>
-                <details class="career-details"><summary><h3>Проектная работа</h3></summary><div class="details-content">
+                <details class="career-details"><summary><h3 data-en="Project work">Проектная работа</h3></summary><div class="details-content">
                 <div class="work-entry">
                     <div class="work-header">
-                        <div class="work-period">Март 2021&nbsp;— Март 2026</div>
+                        <div class="work-period" data-en="March 2021&nbsp;— March 2026">Март 2021&nbsp;— Март 2026</div>
                         <div class="company-name">ForteBank</div>
                     </div>
-                    <h4 class="position">Копирайтер</h4>
+                    <h4 class="position" data-en="Copywriter">Копирайтер</h4>
                 </div>
 
                 <div class="work-entry">
                     <div class="work-header">
-                        <div class="work-period">Июль 2017&nbsp;— Март 2026</div>
+                        <div class="work-period" data-en="July 2017&nbsp;— March 2026">Июль 2017&nbsp;— Март 2026</div>
                         <div class="company-name">Freedom Travel (Aviata)</div>
                     </div>
-                    <h4 class="position">Автор рассылки</h4>
+                    <h4 class="position" data-en="Newsletter Writer">Автор рассылки</h4>
                 </div>
 
                 <div class="work-entry">
                     <div class="work-header">
-                        <div class="work-period">Октябрь 2024&nbsp;— Июль 2025</div>
+                        <div class="work-period" data-en="October 2024&nbsp;— July 2025">Октябрь 2024&nbsp;— Июль 2025</div>
                         <div class="company-name">OLX Kazakhstan</div>
                     </div>
-                    <h4 class="position">CRM-копирайтер</h4>
+                    <h4 class="position" data-en="CRM Copywriter">CRM-копирайтер</h4>
                 </div>
 
                 <div class="work-entry">
                     <div class="work-header">
-                        <div class="work-period">Сентябрь 2023&nbsp;— Ноябрь 2023</div>
+                        <div class="work-period" data-en="September 2023&nbsp;— November 2023">Сентябрь 2023&nbsp;— Ноябрь 2023</div>
                         <div class="company-name">Tele2 Kazakhstan</div>
                     </div>
-                    <h4 class="position">Копирайтер</h4>
+                    <h4 class="position" data-en="Copywriter">Копирайтер</h4>
                 </div>
 
                 <div class="work-entry">
                     <div class="work-header">
-                        <div class="work-period">Июнь 2023&nbsp;— Октябрь 2023</div>
+                        <div class="work-period" data-en="June 2023&nbsp;— October 2023">Июнь 2023&nbsp;— Октябрь 2023</div>
                         <div class="company-name">Freedom Travel (Aviata)</div>
                     </div>
-                    <h4 class="position">Продуктовый редактор</h4>
+                    <h4 class="position" data-en="Product Editor">Продуктовый редактор</h4>
                 </div>
 </div></details>
             </div>
         </section>
 
         <section id="services" class="section-layout" aria-labelledby="services-title">
-            <h2 class="section-label" id="services-title">Чем могу помочь</h2>
+            <h2 class="section-label" id="services-title" data-en="How I can help">Чем могу помочь</h2>
             <div class="section-body services-list">
-                <article class="service"><div class="service-heading"><h3>Маркетинговый <br>копирайтинг</h3></div><p>Объясняю, чем вы полезны клиентам и почему вас стоит выбрать. Без давления и маркетинговых штампов — с информацией, которая помогает принять решение.</p></article>
-                <article class="service"><div class="service-heading"><h3>UX-копирайтинг</h3></div><p>Пишу для приложений и сайтов так, чтобы помочь. Когда человек видит текст, он понимает, что происходит и что делать дальше.</p></article>
-                <article class="service"><div class="service-heading"><h3>Гострайтинг</h3></div><div><p>Изучаю вашу речь и создаю тексты, которые звучат так, будто вы написали их сами. Всё анонимно — никто не узнает о моей работе.</p></div></article>
+                <article class="service"><div class="service-heading"><h3 data-en="Marketing copy">Маркетинговый <br>копирайтинг</h3></div><p data-en="I show customers what you can do for them and why they might choose you. I give them enough to make up their own minds.">Объясняю, чем вы полезны клиентам и почему вас стоит выбрать. Без давления и маркетинговых штампов — с информацией, которая помогает принять решение.</p></article>
+                <article class="service"><div class="service-heading"><h3 data-en="UX writing">UX-копирайтинг</h3></div><p data-en="I write for apps and websites so people can tell what’s happening and know what to do next.">Пишу для приложений и сайтов так, чтобы помочь. Когда человек видит текст, он понимает, что происходит и что делать дальше.</p></article>
+                <article class="service"><div class="service-heading"><h3 data-en="Ghostwriting">Гострайтинг</h3></div><div><p data-en="I listen to how you speak and write in your voice. The words go out under your name, and my involvement stays between us.">Изучаю вашу речь и создаю тексты, которые звучат так, будто вы написали их сами. Всё анонимно — никто не узнает о моей работе.</p></div></article>
             </div>
         </section>
 
         <section id="clients" class="clients-section" aria-labelledby="clients-title">
-            <div class="clients-heading"><h2 id="clients-title">С одними работали долго и сделали много, с кем-то — совсем чуть-чуть.</h2><p>Но я всех помню и люблю.</p></div>
-            <ul class="client-grid"><li>Freedom Travel (Aviata)</li>
-<li>ForteBank</li>
-<li>AIRBA Marketplace</li>
-<li>Tele2 Kazakhstan</li>
-<li>OLX Kazakhstan</li>
-<li>binY</li>
-<li>FlowSell</li>
-<li>BI Group</li>
-<li>Technodom Kazakhstan</li>
-<li>Freedom Bank Kazakhstan</li>
-<li>Банк ЦентрКредит</li>
-<li>Korean House Restaurants</li>
-<li>ECCO Kazakhstan</li>
-<li>Фонд Первого Президента РК</li>
-<li>НСК</li>
-<li>Men Style</li>
-<li>Ramstore</li>
-<li>Jack Daniel's</li>
-<li>Finlandia</li>
-<li>Служба Центральных Коммуникаций РК</li>
-<li>BTS Digital</li></ul>
+            <div class="clients-heading"><h2 id="clients-title" data-en="Some of these teams I worked with for years. Others I knew only briefly.">С одними работали долго и сделали много, с кем-то — совсем чуть-чуть.</h2><p data-en="I remember them all fondly.">Но я всех помню и люблю.</p></div>
+            <ul class="client-grid">
+                <li><span>Freedom Travel (Aviata)</span></li>
+                <li><span>ForteBank</span></li>
+                <li><span>AIRBA Marketplace</span></li>
+                <li><span>Tele2 Kazakhstan</span></li>
+                <li><span>OLX Kazakhstan</span></li>
+                <li><span>binY</span></li>
+                <li><span>FlowSell</span></li>
+                <li><span>BI Group</span></li>
+                <li><span>Technodom Kazakhstan</span></li>
+                <li><span>Freedom Bank Kazakhstan</span></li>
+                <li><span data-en="Bank CenterCredit">Банк ЦентрКредит</span></li>
+                <li><span>Korean House Restaurants</span></li>
+                <li><span>ECCO Kazakhstan</span></li>
+                <li><span data-en="Foundation of the First President of the Republic of Kazakhstan">Фонд Первого Президента РК</span></li>
+                <li><span data-en="OIC">НСК</span></li>
+                <li><span>Men Style</span></li>
+                <li><span>Ramstore</span></li>
+                <li><span>Jack Daniel's</span></li>
+                <li><span>Finlandia</span></li>
+                <li><span data-en="Central Communications Service">Служба Центральных Коммуникаций РК</span></li>
+                <li><span>BTS Digital</span></li>
+            </ul>
         </section>
 
         <section id="education" class="section-layout education-section" aria-labelledby="education-title">
-            <h2 class="section-label" id="education-title">Продолжаю учиться</h2>
-            <div class="section-body"><p class="education-lead">Редактура, продукты, дизайн. <br>Хорошему тексту полезен широкий кругозор.</p><div class="education-list"><h3 class="education-heading">Курсы и школы</h3><ul class="education-grid"><li>2026. Семинар: Поощрение, критика и обратная связь — инструменты профессионального руководителя | Александр Фридман</li>
-<li>2026. Семинар: Как наказывать подчиненных. За что, для чего и чем | Александр Фридман</li>
-<li>2025. Курс: Продакт-менеджер | Product Masters</li>
-<li>2024. Курс: Introduction to UX-writing | Udemy</li>
-<li>2022. Курс UX-копирайтинг | Яндекс.Практикум</li>
-<li>2020. Воркшоп «Как разучиться придумывать рекламу» | mads</li>
-<li>2020. Курс: Digital-маркетолог | GeniusMarketing</li>
-<li>2019. Курс: SEO-специалист | Нетология</li>
-<li>2018. Воркшоп: Контент-маркетинг | Максим Ильяхов</li>
-<li>2017. Школа редакторов | Дизайн-бюро Артёма Горбунова</li>
-<li>2017. Курс: Основы HTML и CSS | Нетология</li>
-<li>2017. Курс: Веб-дизайн | Open IT</li>
-<li>2017. Курс: Работа с клиентом | Максим Ильяхов</li>
-<li>2016. Курс: Главред | Максим Ильяхов</li></ul></div></div>
+            <h2 class="section-label" id="education-title" data-en="Still learning">Продолжаю учиться</h2>
+            <div class="section-body"><p class="education-lead"><span data-en="Editing, product, and design.">Редактура, продукты, дизайн.</span> <br><span data-en="Knowing a bit about each makes me a better writer.">Хорошему тексту полезен широкий кругозор.</span></p><div class="education-list"><h3 class="education-heading" data-en="Courses and training">Курсы и школы</h3><ul class="education-grid"><li data-en="2026. Seminar on Praise, Criticism, and Feedback for Managers | Alexander Fridman">2026. Семинар: Поощрение, критика и обратная связь — инструменты профессионального руководителя | Александр Фридман</li>
+<li data-en="2026. Seminar on When, Why, and How to Discipline Employees | Alexander Fridman">2026. Семинар: Как наказывать подчиненных. За что, для чего и чем | Александр Фридман</li>
+<li data-en="2025. Product Management | Product Masters">2025. Курс: Продакт-менеджер | Product Masters</li>
+<li data-en="2024. Introduction to UX Writing | Udemy">2024. Курс: Introduction to UX-writing | Udemy</li>
+<li data-en="2022. UX Writing | Yandex Practicum">2022. Курс UX-копирайтинг | Яндекс.Практикум</li>
+<li data-en="2020. Unlearning How to Make Ads (workshop) | mads">2020. Воркшоп «Как разучиться придумывать рекламу» | mads</li>
+<li data-en="2020. Digital Marketing | GeniusMarketing">2020. Курс: Digital-маркетолог | GeniusMarketing</li>
+<li data-en="2019. SEO | Netology">2019. Курс: SEO-специалист | Нетология</li>
+<li data-en="2018. Content Marketing (workshop) | Maxim Ilyakhov">2018. Воркшоп: Контент-маркетинг | Максим Ильяхов</li>
+<li data-en="2017. School of Editors | Artem Gorbunov Design Bureau">2017. Школа редакторов | Дизайн-бюро Артёма Горбунова</li>
+<li data-en="2017. HTML and CSS Fundamentals | Netology">2017. Курс: Основы HTML и CSS | Нетология</li>
+<li data-en="2017. Web Design | Open IT">2017. Курс: Веб-дизайн | Open IT</li>
+<li data-en="2017. Working with Clients | Maxim Ilyakhov">2017. Курс: Работа с клиентом | Максим Ильяхов</li>
+<li data-en="2016. Glavred | Maxim Ilyakhov">2016. Курс: Главред | Максим Ильяхов</li></ul></div></div>
         </section>
 
     </main>
 
-    <footer class="page-width"><p>© 2026 Данияр Агабеков</p><div class="footer-links">
+    <footer class="page-width"><p data-en="© 2026 Daniyar Agabekov">© 2026 Данияр Агабеков</p><div class="footer-links">
                 <a href="https://go.daniyar.link/li-work" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="https://go.daniyar.link/instagram-work" target="_blank" rel="noopener">Instagram</a>
                 <a href="https://go.daniyar.link/blog-work" target="_blank" rel="noopener">Blog</a>
                 <a href="https://go.daniyar.link/oneway-work" target="_blank" rel="noopener">Oneway</a>
                 <a href="https://go.daniyar.link/verdict-work" target="_blank" rel="noopener">Verdict</a>
-            </div><a class="back-top" href="#main" aria-label="Вернуться в начало">↑</a></footer>
-    <script src="script.js" defer></script>
+            </div><a class="back-top" href="#main" aria-label="Вернуться в начало" data-en-aria-label="Back to top">↑</a></footer>
     <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 </body>
 </html>

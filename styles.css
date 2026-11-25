@@ -48,9 +48,12 @@ button { font: inherit; }
 .masthead-author h1 { font-size: 1.125rem; font-weight: 600; }
 .masthead-author a { text-decoration: none; }
 .masthead-author p { font-size: .8125rem; color: var(--color-muted); margin-top: 6px; }
-.header-actions { display: flex; align-items: center; gap: 28px; }
-.header-contact { font-size: .875rem; display: flex; align-items: center; min-height: 44px; }
-.theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 10px; color: var(--color-text); background: transparent; border: 0; cursor: pointer; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.header-contact { font-size: .875rem; display: flex; align-items: center; min-height: 44px; margin-inline-end: 20px; }
+.language-switch, .theme-toggle { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; color: var(--color-text); background: transparent; border: 0; cursor: pointer; }
+.language-switch { padding: 0; font-size: .875rem; font-weight: 600; }
+.language-switch[hidden] { display: none; }
+.theme-toggle { padding: 10px; }
 .theme-toggle svg { width: 23px; height: 23px; grid-area: 1 / 1; }
 .theme-icon-day, .dark-theme .theme-icon-night, .no-js .theme-toggle { display: none; }
 .dark-theme .theme-icon-day { display: block; }
@@ -71,7 +74,7 @@ button { font: inherit; }
 .draft-line del { display: inline-block; position: relative; color: var(--color-muted); text-decoration: none; }
 .proof-stroke { position: absolute; inset: 22% -5% auto; width: 110%; height: 70%; overflow: visible; fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; }
 .draft-line ins { display: block; position: absolute; top: 100%; left: 90px; font-family: var(--font-note); font-size: 1.02em; line-height: .85; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; text-decoration: none; color: var(--color-accent); transform: rotate(-5deg) translateY(-100%); }
-.opening-message { max-width: 610px; margin-top: 14px; }
+.opening-message { max-width: 610px; margin-top: 20px; }
 .opening-message > p:first-child { font-size: 1.375rem; line-height: 1.6; }
 .conversation-line { margin-top: 22px; font-size: .9375rem; color: var(--color-muted); }
 .conversation-line a { color: var(--color-accent); display: inline-block; padding-block: 8px; }
@@ -138,7 +141,7 @@ footer.page-width { display: flex; align-items: center; flex-wrap: wrap; gap: 24
 @media (hover: hover) {
     a:hover, summary:hover { color: var(--color-accent); }
     .margin-navigation a:hover, .footer-links a:hover { text-decoration: underline; }
-    .theme-toggle:hover { color: var(--color-accent); }
+    .language-switch:hover, .theme-toggle:hover { color: var(--color-accent); }
 }
 @media (max-width: 1050px) {
     :root { --page-gutter: 32px; --section-space: 88px; }
@@ -155,7 +158,7 @@ footer.page-width { display: flex; align-items: center; flex-wrap: wrap; gap: 24
 @media (max-width: 760px) {
     :root { --page-gutter: 24px; --section-space: 72px; }
     .site-header { padding-block: 24px; }
-    .header-actions { gap: 8px; }
+    .header-contact { margin-inline-end: 0; }
     .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 20px; }
     .author-margin { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 12px 28px; padding-top: 0; align-items: center; }
     .author-photo { width: 100px; margin: 0; padding: 5px 5px 0; grid-row: 1 / 3; }
@@ -166,7 +169,7 @@ footer.page-width { display: flex; align-items: center; flex-wrap: wrap; gap: 24
     .opening-line { font-size: clamp(3.5rem, 12vw, 6rem); }
     .draft-line { padding-bottom: 88px; }
     .draft-line ins { left: 18%; }
-    .opening-message { margin-top: 10px; }
+    .opening-message { margin-top: 18px; }
     .opening-message > p:first-child { font-size: 1.1875rem; }
     .section-layout { grid-template-columns: 1fr; gap: 24px; }
     .section-label { color: var(--color-accent); padding: 0; }
@@ -227,7 +230,7 @@ footer.page-width { display: flex; align-items: center; flex-wrap: wrap; gap: 24
 @media print {
     :root { --color-background: white; --color-text: black; --color-muted: #444; }
     .page-width { width: 100%; }
-    .theme-toggle, .margin-navigation, .back-top { display: none; }
+    .language-switch, .theme-toggle, .margin-navigation, .back-top { display: none; }
     .hero, .section-layout { grid-template-columns: 170px 1fr; gap: 24px; }
     .section-layout { margin-block: 32px; }
     .opening-line { font-size: 4rem; }

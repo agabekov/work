@@ -4,29 +4,29 @@
 (function () {
     const root = document.documentElement;
     const themeLabels = {
-        light: 'Переключить на тёмную тему',
-        dark: 'Переключить на светлую тему',
+        en: { light: 'Switch to light theme', dark: 'Switch to dark theme' },
+        ru: { light: 'Переключить на светлую тему', dark: 'Переключить на тёмную тему' },
     };
     const themeToggle = document.querySelector('.theme-toggle');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-    function readStoredTheme() {
+    function readPreference(key) {
         try {
-            return localStorage.getItem('theme');
+            return localStorage.getItem(key);
         } catch (e) {
             return null;
         }
     }
 
-    function storeTheme(value) {
+    function storePreference(key, value) {
         try {
-            localStorage.setItem('theme', value);
+            localStorage.setItem(key, value);
         } catch (e) {
             /* private mode / storage disabled — non-fatal */
         }
     }
 
-    function syncToggle() {
+    function syncThemeToggle() {
         const themeColor = document.querySelector('meta[name="theme-color"]');
         if (themeColor) {
             themeColor.content = getComputedStyle(root).getPropertyValue('--color-background').trim();
@@ -35,31 +35,79 @@
             return;
         }
         const isDark = root.classList.contains('dark-theme');
+        const labels = themeLabels[root.lang] || themeLabels.ru;
+        const label = isDark ? labels.light : labels.dark;
         themeToggle.setAttribute('aria-pressed', String(isDark));
-        themeToggle.setAttribute('aria-label', isDark ? themeLabels.dark : themeLabels.light);
-        themeToggle.title = isDark ? themeLabels.dark : themeLabels.light;
+        themeToggle.setAttribute('aria-label', label);
+        themeToggle.title = label;
     }
 
     function applyTheme(isDark) {
         root.classList.toggle('dark-theme', isDark);
-        syncToggle();
+        syncThemeToggle();
+    }
+
+    const languageSwitch = document.querySelector('.language-switch');
+    if (languageSwitch) {
+        const russianLabel = languageSwitch.getAttribute('aria-label');
+        const localizedText = Array.from(document.querySelectorAll('[data-en]'), function (element) {
+            return {
+                element,
+                ru: Array.from(element.childNodes),
+                en: [document.createTextNode(element.dataset.en)],
+            };
+        });
+        const localizedAttributes = ['alt', 'aria-label'].flatMap(function (attribute) {
+            return Array.from(document.querySelectorAll(`[data-en-${attribute}]`), function (element) {
+                return {
+                    element,
+                    attribute,
+                    ru: element.getAttribute(attribute),
+                    en: element.getAttribute(`data-en-${attribute}`),
+                };
+            });
+        });
+
+        function applyLanguage(language) {
+            for (const entry of localizedText) {
+                entry.element.replaceChildren(...entry[language]);
+            }
+            for (const entry of localizedAttributes) {
+                entry.element.setAttribute(entry.attribute, entry[language]);
+            }
+            root.lang = language;
+            const isEnglish = language === 'en';
+            languageSwitch.textContent = isEnglish ? 'RU' : 'EN';
+            languageSwitch.setAttribute('aria-label', isEnglish ? 'Switch to Russian (RU)' : russianLabel);
+            syncThemeToggle();
+        }
+
+        if (readPreference('language') === 'en') {
+            applyLanguage('en');
+        }
+        languageSwitch.hidden = false;
+        languageSwitch.addEventListener('click', function () {
+            const language = root.lang === 'en' ? 'ru' : 'en';
+            applyLanguage(language);
+            storePreference('language', language);
+        });
     }
 
     // The theme class was already applied before first paint by the inline
-    // <head> script; here we only sync the toggle's label and state.
-    syncToggle();
+    // <head> script; here we sync the toggle's label and state.
+    syncThemeToggle();
 
     if (themeToggle) {
         themeToggle.addEventListener('click', function () {
             const nextIsDark = !root.classList.contains('dark-theme');
             applyTheme(nextIsDark);
-            storeTheme(nextIsDark ? 'dark' : 'light');
+            storePreference('theme', nextIsDark ? 'dark' : 'light');
         });
     }
 
     // Follow the OS theme only while the user hasn't made a manual choice.
     prefersDark.addEventListener('change', function (e) {
-        if (readStoredTheme() === null) {
+        if (readPreference('theme') === null) {
             applyTheme(e.matches);
         }
     });
@@ -72,12 +120,6 @@
         const mobileLayout = window.matchMedia('(max-width: 760px)');
         let frame = 0;
         let observedWidth = 0;
-
-        originalItems.forEach(function (item) {
-            const name = document.createElement('span');
-            name.textContent = item.textContent;
-            item.replaceChildren(name);
-        });
 
         function arrangeClients() {
             frame = 0;
@@ -184,6 +226,7 @@
         }
 
         window.addEventListener('resize', scheduleClients);
+        new MutationObserver(scheduleClients).observe(root, { attributeFilter: ['lang'] });
         if ('ResizeObserver' in window) {
             new ResizeObserver(function (entries) {
                 const width = entries[0].contentRect.width;
